@@ -15,7 +15,11 @@ const jobSchema = z.object({
 
 type JobFormValues = z.infer<typeof jobSchema>;
 
-export const PostJobForm: React.FC = () => {
+interface PostJobFormProps {
+  onSuccess?: () => void;
+}
+
+export const PostJobForm: React.FC<PostJobFormProps> = ({ onSuccess }) => {
   const [loading, setLoading] = useState(false);
 
   const {
@@ -38,6 +42,7 @@ export const PostJobForm: React.FC = () => {
     try {
       await JobAPI.createJob(data);
       reset();
+      onSuccess?.();
     } catch (err: any) {
       console.error(err);
     } finally {
